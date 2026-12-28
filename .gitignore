@@ -1,0 +1,31 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Local build/check caches and oversized raw archive zips/PNG frame sources (>100MB GitHub limit)
+.motion-build
+.motion-check
+*.zip
+public/assets/building-frames/
+public/carousel_monochrome_no_watermark1-png-frames/
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?

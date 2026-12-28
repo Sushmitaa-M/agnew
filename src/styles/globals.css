@@ -1,0 +1,160 @@
+@import "tailwindcss";
+
+@theme {
+  /* AINTRIX Monochrome Color System */
+  --color-aintrix-black: #050505;
+  --color-aintrix-dark: #0A0A0A;
+  --color-aintrix-carbon: #111111;
+  --color-aintrix-secondary: #111111;
+  --color-aintrix-graphite: #242424;
+  --color-aintrix-silver: #AFAFAF;
+  --color-aintrix-light-silver: #D7D7D7;
+  --color-aintrix-offwhite: #F2F2F0;
+  --color-aintrix-white: #FFFFFF;
+
+  /* Typography */
+  --font-display: "Space Grotesk", "Inter", system-ui, -apple-system, sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Responsive Breakpoints */
+  --breakpoint-xs: 30rem;
+  --breakpoint-sm: 40rem;
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: 64rem;
+  --breakpoint-xl: 80rem;
+  --breakpoint-2xl: 96rem;
+
+  /* Spacing & Layout Tokens */
+  --spacing-section-y: clamp(4.5rem, 8.5vw, 9.5rem);
+  --spacing-container-x: clamp(1.25rem, 4.5vw, 4.5rem);
+}
+
+:root {
+  color-scheme: dark;
+  --aintrix-bg: #050505;
+  --aintrix-carbon: #111111;
+  --aintrix-graphite: #242424;
+  --aintrix-silver: #AFAFAF;
+  --aintrix-light-silver: #D7D7D7;
+  --aintrix-offwhite: #F2F2F0;
+  --aintrix-white: #FFFFFF;
+  --aintrix-border: rgba(255, 255, 255, 0.12);
+}
+
+@layer base {
+  html {
+    background-color: var(--aintrix-bg);
+    color: var(--aintrix-white);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background-color: var(--aintrix-bg);
+    color: var(--aintrix-white);
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-display);
+    letter-spacing: -0.025em;
+    font-weight: 500;
+  }
+
+  ::selection {
+    background-color: #FFFFFF;
+    color: #050505;
+  }
+
+  ::-moz-selection {
+    background-color: #FFFFFF;
+    color: #050505;
+  }
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #050505;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(175, 175, 175, 0.3);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.55);
+}
+
+/* Reduced Motion Support */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Editorial & Architectural Utilities */
+@layer utilities {
+  .aintrix-container {
+    width: 100%;
+    max-width: 92rem;
+    margin-inline: auto;
+    padding-inline: var(--spacing-container-x);
+  }
+
+  .aintrix-hairline {
+    border-color: var(--aintrix-border);
+  }
+
+  .aintrix-glass {
+    background: linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.055) 0%,
+      rgba(17, 17, 17, 0.72) 100%
+    );
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+  }
+}
+
+.aintrix-card-container {
+  container-type: size;
+}
+
+.aintrix-card-detail {
+  display: none;
+}
+
+@container (min-height: 250px) and (min-width: 380px) {
+  .aintrix-card-detail {
+    display: block;
+  }
+}
