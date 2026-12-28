@@ -29,42 +29,42 @@ export function ClosingSection({ onNavigate }: ClosingSectionProps) {
       id="closing"
       ref={sectionRef}
       aria-label="Closing Statement"
-      className="relative overflow-hidden border-t border-white/10 bg-[#050505] py-28 sm:py-36"
+      className="relative overflow-hidden border-t border-black/10 bg-[#FAFAF8] py-28 sm:py-36"
     >
-      {/* Subtle Architectural Horizon Glow Pulling Away */}
+      {/* Subtle Architectural Horizon Glow */}
       <div
         ref={horizonRef}
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            'radial-gradient(ellipse 65% 48% at 50% 100%, rgba(255,255,255,0.1) 0%, rgba(17,17,17,0.45) 45%, rgba(5,5,5,1) 80%)',
+            'radial-gradient(ellipse 65% 48% at 50% 100%, rgba(10,10,10,0.06) 0%, rgba(250,250,248,0) 72%)',
         }}
       />
 
       <div className="aintrix-container relative z-10 text-center">
-        <p className="font-mono text-[11px] tracking-[0.3em] text-[#AFAFAF] uppercase">
+        <p className="font-mono text-[11px] tracking-[0.3em] text-[#5C6068] uppercase">
           {BRAND_CONTENT.closing.supporting}
         </p>
 
         <SplitText
           as="h2"
           text={BRAND_CONTENT.closing.headline}
-          className="mx-auto mt-5 max-w-4xl font-display text-[clamp(2.2rem,5.2vw,4.8rem)] leading-[1.02] font-medium tracking-[-0.03em] text-white"
+          className="mx-auto mt-5 max-w-4xl font-display text-[clamp(2.2rem,5.2vw,4.8rem)] leading-[1.02] font-medium tracking-[-0.03em] text-[#0A0A0A]"
         />
 
         <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
           <button
             type="button"
             onClick={() => onNavigate('/venture-studio', 'venture-studio')}
-            className="cursor-pointer border border-white bg-white px-7 py-3.5 font-mono text-xs font-medium tracking-[0.2em] text-[#050505] uppercase transition-colors hover:bg-[#F2F2F0]"
+            className="cursor-pointer border border-[#0A0A0A] bg-[#0A0A0A] px-7 py-3.5 font-mono text-xs font-medium tracking-[0.2em] text-white uppercase transition-colors hover:bg-[#222222]"
           >
             {BRAND_CONTENT.closing.primaryCta}
           </button>
           <button
             type="button"
             onClick={() => onNavigate('/contact')}
-            className="cursor-pointer border border-white/25 bg-[#111111]/80 px-7 py-3.5 font-mono text-xs tracking-[0.2em] text-white uppercase transition-colors hover:border-white"
+            className="cursor-pointer border border-[#0A0A0A]/25 bg-transparent px-7 py-3.5 font-mono text-xs tracking-[0.2em] text-[#0A0A0A] uppercase transition-colors hover:border-[#0A0A0A]"
           >
             {BRAND_CONTENT.closing.secondaryCta}
           </button>

@@ -148,38 +148,38 @@ function evalIntro(heroIdx: number, i: number, localT: number, out: CardPose): v
   const drift = localT - 0.5
   if (isHero) {
     out.x = 0.0
-    out.y = -drift * 0.04
-    out.z = 1.18 + Math.sin(clamp01(localT + 0.5) * Math.PI) * 0.18
-    out.rx = -drift * 0.035
-    out.ry = drift * 0.06
+    out.y = -0.02 - drift * 0.03
+    out.z = 1.02 + Math.sin(clamp01(localT + 0.5) * Math.PI) * 0.14
+    out.rx = -drift * 0.03
+    out.ry = drift * 0.05
     out.rz = 0
-    out.sx = 3.55
-    out.sy = 3.05
-    out.bendY = heroIdx === 0 ? 0.07 : 0
-    out.bendX = heroIdx === 3 ? 0.06 : 0
+    out.sx = 3.05
+    out.sy = 2.48
+    out.bendY = heroIdx === 0 ? 0.05 : 0
+    out.bendX = heroIdx === 3 ? 0.05 : 0
     out.opacity = 1
-    out.light = 1.06
+    out.light = 1.04
     out.maskX = 0
-    out.sheen = 0.25 + localT * 0.65
+    out.sheen = 0.28 + localT * 0.58
     out.depthBias = 0.35
     return
   }
 
   const rank = ((i - heroIdx + CARD_COUNT) % CARD_COUNT)
-  const visibleBack = rank <= 5
+  const visibleBack = rank <= 4
   const side = rank % 2 === 0 ? 1 : -1
-  out.x = side * (0.28 + Math.min(rank, 5) * 0.16)
-  out.y = (rank % 3 - 1) * 0.18
-  out.z = 0.62 - rank * 0.28
-  out.rx = side * 0.02
-  out.ry = -side * (0.06 + rank * 0.015)
-  out.rz = side * rank * 0.018
-  out.sx = 2.65 - Math.min(rank, 8) * 0.08
-  out.sy = 2.35 - Math.min(rank, 8) * 0.06
+  out.x = side * (0.24 + Math.min(rank, 4) * 0.14)
+  out.y = (rank % 3 - 1) * 0.12 - 0.02
+  out.z = 0.48 - rank * 0.28
+  out.rx = side * 0.015
+  out.ry = -side * (0.05 + rank * 0.012)
+  out.rz = side * rank * 0.014
+  out.sx = 2.28 - Math.min(rank, 6) * 0.08
+  out.sy = 1.94 - Math.min(rank, 6) * 0.06
   out.bendY = 0
   out.bendX = 0
-  out.opacity = visibleBack ? clamp01(0.75 - rank * 0.12) : 0
-  out.light = visibleBack ? clamp01(0.55 - rank * 0.08) : 0
+  out.opacity = visibleBack ? clamp01(0.68 - rank * 0.13) : 0
+  out.light = visibleBack ? clamp01(0.48 - rank * 0.08) : 0
   out.maskX = 0
   out.sheen = 0.5
   out.depthBias = -rank * 0.02
@@ -215,30 +215,29 @@ function evalStage(stage: number, i: number, localT: number, out: CardPose): voi
     case 1: {
       const heroIdx = 0
       const rel = ((i - heroIdx + n + n / 2) % n) - n / 2
-      const spin = -localT * 0.58
+      const spin = -localT * 0.54
       const step = (Math.PI * 2) / 14
       const angle = rel * step + spin
-      const R = 3.25
+      const R = 3.1
       const facing = Math.cos(angle)
       const isHero = i === heroIdx
-      const prominence = isHero ? 1 : 0
 
       out.x = R * Math.sin(angle)
-      out.y = Math.sin(angle * 2 + 0.35) * 0.14 * (1 - prominence)
-      out.z = R * (facing - 1) + 1.15 + prominence * 0.25
+      out.y = Math.sin(angle * 2 + 0.35) * 0.09 - 0.02
+      out.z = R * (facing - 1) + 0.96 + (isHero ? 0.22 : 0)
       out.rx = 0
       out.ry = angle
       out.rz = 0
-      out.sx = isHero ? 2.45 : 1.72
-      out.sy = isHero ? 2.75 : 2.28
-      out.bendY = isHero ? 0.30 : 0.44
+      out.sx = isHero ? 2.18 : 1.56
+      out.sy = isHero ? 2.34 : 1.96
+      out.bendY = isHero ? 0.28 : 0.42
       out.bendX = 0
       out.opacity = clamp01(0.18 + 0.82 * Math.pow((facing + 1) * 0.5, 1.2))
       out.light = isHero
-        ? 1.05
-        : 0.22 + 0.80 * Math.pow((facing + 1) * 0.5, 1.75)
+        ? 1.04
+        : 0.24 + 0.76 * Math.pow((facing + 1) * 0.5, 1.75)
       out.maskX = 0
-      out.sheen = 0.52 + Math.sin(angle) * 0.9
+      out.sheen = 0.52 + Math.sin(angle) * 0.85
       out.depthBias = isHero ? 0.22 : 0
       return
     }
@@ -248,26 +247,26 @@ function evalStage(stage: number, i: number, localT: number, out: CardPose): voi
       const heroIdx = 1
       const ringCount = 14
       const rel = ((i - heroIdx + n + n / 2) % n) - n / 2
-      const angle = (rel / ringCount) * Math.PI * 2 + localT * 0.88
+      const angle = (rel / ringCount) * Math.PI * 2 + localT * 0.84
       const isHero = i === heroIdx
       const inRing = Math.abs(rel) <= 7
-      const rx = 2.02
-      const ry = 1.62
+      const rx = 1.92
+      const ry = 1.46
 
       out.x = rx * Math.sin(angle)
-      out.y = ry * Math.cos(angle)
-      out.z = (isHero ? 1.02 : 0.05) + Math.cos(angle) * 0.58
-      out.rx = -Math.cos(angle) * 0.14
-      out.ry = -Math.sin(angle) * 0.24
+      out.y = ry * Math.cos(angle) - 0.02
+      out.z = (isHero ? 0.9 : 0.0) + Math.cos(angle) * 0.52
+      out.rx = -Math.cos(angle) * 0.12
+      out.ry = -Math.sin(angle) * 0.22
       out.rz = -angle * 0.92
-      out.sx = isHero ? 2.15 : 1.22
-      out.sy = isHero ? 1.65 : 1.48
-      out.bendY = isHero ? 0.06 : 0.14
+      out.sx = isHero ? 1.92 : 1.1
+      out.sy = isHero ? 1.48 : 1.32
+      out.bendY = isHero ? 0.05 : 0.12
       out.bendX = 0
       out.opacity = inRing ? (isHero ? 1 : 0.84 + 0.16 * ((Math.cos(angle) + 1) * 0.5)) : 0
-      out.light = inRing ? (isHero ? 1.08 : 0.40 + 0.55 * ((Math.cos(angle) + 1) * 0.5)) : 0
+      out.light = inRing ? (isHero ? 1.06 : 0.40 + 0.54 * ((Math.cos(angle) + 1) * 0.5)) : 0
       out.maskX = 0
-      out.sheen = 0.35 + Math.cos(angle) * 0.6
+      out.sheen = 0.35 + Math.cos(angle) * 0.55
       out.depthBias = isHero ? 0.24 : 0
       return
     }
@@ -279,42 +278,42 @@ function evalStage(stage: number, i: number, localT: number, out: CardPose): voi
       const [col, row] = getGridCell(i)
       const pulse = Math.sin(clamp01(localT + 0.5) * Math.PI)
       const layer = ((i * 5) % 3) - 1
-      const gapX = 1.56
-      const gapY = 1.38
+      const gapX = 1.42
+      const gapY = 1.24
 
       if (isHero) {
-        out.x = 0.42
-        out.y = 0.18
-        out.z = 1.15 + pulse * 0.42
-        out.rx = (0.5 - localT) * 0.06
-        out.ry = (localT - 0.5) * 0.10
+        out.x = 0.22
+        out.y = 0.0
+        out.z = 0.98 + pulse * 0.34
+        out.rx = (0.5 - localT) * 0.05
+        out.ry = (localT - 0.5) * 0.08
         out.rz = 0
-        out.sx = 2.55 + pulse * 0.16
-        out.sy = 2.25 + pulse * 0.14
+        out.sx = 2.28 + pulse * 0.12
+        out.sy = 1.98 + pulse * 0.10
         out.bendY = 0
         out.bendX = 0
         out.opacity = 1
-        out.light = 1.1
+        out.light = 1.08
         out.maskX = 0
-        out.sheen = 0.22 + localT * 0.72
+        out.sheen = 0.24 + localT * 0.65
         out.depthBias = 0.28
         return
       }
 
-      out.x = col * gapX + (localT - 0.5) * 0.12
-      out.y = row * gapY + (localT - 0.5) * (col % 2 === 0 ? 0.18 : -0.18)
-      out.z = -0.35 + layer * 0.48 - Math.abs(col) * 0.16
-      out.rx = row * 0.04
-      out.ry = -col * 0.055
+      out.x = col * gapX + (localT - 0.5) * 0.08
+      out.y = row * gapY + (localT - 0.5) * (col % 2 === 0 ? 0.12 : -0.12)
+      out.z = -0.45 + layer * 0.42 - Math.abs(col) * 0.16
+      out.rx = row * 0.035
+      out.ry = -col * 0.05
       out.rz = 0
-      out.sx = 1.48
-      out.sy = 1.32
+      out.sx = 1.32
+      out.sy = 1.16
       out.bendY = 0
       out.bendX = 0
       out.opacity = clamp01(0.55 + 0.45 * (1 - Math.abs(row) * 0.28))
-      out.light = clamp01(0.38 + 0.60 * (1 - Math.abs(col) * 0.20) + layer * 0.08)
+      out.light = clamp01(0.36 + 0.58 * (1 - Math.abs(col) * 0.20) + layer * 0.08)
       out.maskX = 0
-      out.sheen = 0.45 + col * 0.14
+      out.sheen = 0.45 + col * 0.12
       out.depthBias = layer * 0.02
       return
     }
@@ -327,29 +326,29 @@ function evalStage(stage: number, i: number, localT: number, out: CardPose): voi
       const spin = -localT * 1.12
       const step = (Math.PI * 2) / visibleCount
       const angle = rel * step + spin
-      const R = 2.02
+      const R = 1.88
       const facing = Math.cos(angle)
       const isHero = i === heroIdx
       const inDrum = Math.abs(rel) < 4
 
       out.x = 0.0
-      out.y = R * Math.sin(angle)
-      out.z = R * (facing - 1) + 1.15 + (inDrum ? 0 : -1.5)
+      out.y = R * Math.sin(angle) - 0.02
+      out.z = R * (facing - 1) + 0.98 + (inDrum ? 0 : -1.5)
       out.rx = -angle
       out.ry = 0
       out.rz = 0
-      out.sx = 3.22
-      out.sy = 2.08
+      out.sx = 2.86
+      out.sy = 1.86
       out.bendY = 0
-      out.bendX = 0.86 // Genuine vertical cylindrical drum curvature!
+      out.bendX = 0.84
       out.opacity = inDrum
         ? clamp01(0.15 + 0.85 * Math.pow(Math.max(0, (facing + 0.35) / 1.35), 1.15))
         : 0
       out.light = inDrum
-        ? 0.28 + 0.82 * Math.pow(Math.max(0, (facing + 0.25) / 1.25), 1.45)
+        ? 0.28 + 0.80 * Math.pow(Math.max(0, (facing + 0.25) / 1.25), 1.45)
         : 0
       out.maskX = 0
-      out.sheen = 0.5 + Math.sin(angle) * 0.92
+      out.sheen = 0.5 + Math.sin(angle) * 0.88
       out.depthBias = isHero ? 0.22 : 0
       return
     }
@@ -364,38 +363,38 @@ function evalStage(stage: number, i: number, localT: number, out: CardPose): voi
 
       if (isHero) {
         out.x = 0.0
-        out.y = -drift * 0.08
-        out.z = fz + localT * 0.26
+        out.y = -0.02 - drift * 0.06
+        out.z = fz + localT * 0.22
         out.rx = 0
-        out.ry = drift * 0.08
+        out.ry = drift * 0.07
         out.rz = 0
-        out.sx = 2.28
-        out.sy = 2.02
+        out.sx = 2.02
+        out.sy = 1.78
         out.bendY = 0
         out.bendX = 0
         out.opacity = 1
-        out.light = 1.08
+        out.light = 1.06
         out.maskX = 0
-        out.sheen = 0.3 + localT * 0.65
+        out.sheen = 0.32 + localT * 0.58
         out.depthBias = 0.3
         return
       }
 
-      const parallax = 0.8 + hash(i + 31) * 1.1
-      out.x = fx * (1 + drift * 0.16)
-      out.y = fy + drift * (i % 2 === 0 ? 0.36 : -0.32) + Math.sin(wobble + localT * 2.1) * 0.06
-      out.z = fz + drift * parallax * 1.15
-      out.rx = frx + drift * 0.14
-      out.ry = fry + drift * 0.20
+      const parallax = 0.78 + hash(i + 31) * 1.05
+      out.x = fx * (0.94 + drift * 0.14)
+      out.y = fy * 0.92 + drift * (i % 2 === 0 ? 0.28 : -0.26) + Math.sin(wobble + localT * 2.0) * 0.05
+      out.z = fz + drift * parallax * 1.05
+      out.rx = frx + drift * 0.12
+      out.ry = fry + drift * 0.18
       out.rz = frz
-      out.sx = fs * 1.24
-      out.sy = fs * 1.38
+      out.sx = fs * 1.08
+      out.sy = fs * 1.22
       out.bendY = 0
       out.bendX = 0
       out.opacity = clamp01(0.38 + 0.62 * (1 + out.z / 6.2))
-      out.light = clamp01(0.32 + 0.70 * (1 + out.z / 6.0))
+      out.light = clamp01(0.32 + 0.68 * (1 + out.z / 6.0))
       out.maskX = 0
-      out.sheen = 0.5 + drift * 0.5
+      out.sheen = 0.5 + drift * 0.45
       out.depthBias = 0
       return
     }
@@ -405,69 +404,68 @@ function evalStage(stage: number, i: number, localT: number, out: CardPose): voi
       const heroIdx = 5
       const isHero = i === heroIdx
       const trailIdx = isHero ? 0 : ((i - heroIdx + n) % n)
-      const activeTrail = trailIdx < 10
+      const activeTrail = trailIdx < 9
 
       if (isHero) {
-        out.x = 0.44 - localT * 0.14
-        out.y = -0.02
-        out.z = 1.35
+        out.x = 0.34 - localT * 0.10
+        out.y = -0.04
+        out.z = 1.18
         out.rx = 0
-        out.ry = -0.13 * (1 - localT * 0.35)
-        out.rz = -0.025
-        out.sx = 2.75
-        out.sy = 2.55
+        out.ry = -0.10 * (1 - localT * 0.3)
+        out.rz = -0.015
+        out.sx = 2.42
+        out.sy = 2.16
         out.bendY = 0
         out.bendX = 0
         out.opacity = 1
-        out.light = 1.08
-        // Progressive shader mask reveal wipe
-        out.maskX = (1 - smoother(clamp01((localT + 0.1) * 1.35))) * 0.54
-        out.sheen = 0.2 + localT * 0.8
+        out.light = 1.06
+        out.maskX = (1 - smoother(clamp01((localT + 0.1) * 1.35))) * 0.52
+        out.sheen = 0.24 + localT * 0.72
         out.depthBias = 0.32
         return
       }
 
       const d = trailIdx
-      out.x = 0.36 - d * 0.46
-      out.y = -0.02 + d * 0.22
-      out.z = 1.08 - d * 0.46
-      out.rx = 0.01 * d
-      out.ry = -0.16 - d * 0.022
-      out.rz = -0.032 * Math.min(d, 7)
-      out.sx = Math.max(1.22, 2.38 - d * 0.09)
-      out.sy = Math.max(1.12, 2.18 - d * 0.08)
+      out.x = 0.26 - d * 0.38
+      out.y = -0.04 + d * 0.16
+      out.z = 0.92 - d * 0.42
+      out.rx = 0.008 * d
+      out.ry = -0.14 - d * 0.018
+      out.rz = -0.025 * Math.min(d, 6)
+      out.sx = Math.max(1.12, 2.12 - d * 0.08)
+      out.sy = Math.max(1.02, 1.92 - d * 0.07)
       out.bendY = 0
       out.bendX = 0
-      out.opacity = activeTrail ? clamp01(0.95 - d * 0.08) : 0
-      out.light = activeTrail ? clamp01(0.88 - d * 0.075) : 0
+      out.opacity = activeTrail ? clamp01(0.92 - d * 0.085) : 0
+      out.light = activeTrail ? clamp01(0.84 - d * 0.08) : 0
       out.maskX = 0
       out.sheen = 0.55
       out.depthBias = -d * 0.02
       return
     }
 
-    // ── 06 (C): LARGE COMPACT OVERLAPPING DECK (clean release)
+    // ── 06 (C): CLEAN, NEAT OVERLAPPING DECK (balanced margins on all sides)
     default: {
       const heroIdx = 5
       const isHero = i === heroIdx
       const rank = isHero ? 0 : ((i - heroIdx + n) % n)
-      const visible = rank < 8
-      const spread = 1 - clamp01(localT) * 0.18
+      const visible = rank < 7
+      const spread = 1 - clamp01(localT) * 0.16
 
-      out.x = -rank * 0.165 * spread + 0.48
-      out.y = rank * 0.042 * spread - 0.04
-      out.z = 1.42 - rank * 0.14
-      out.rx = 0.015
-      out.ry = -0.065 - rank * 0.018
-      out.rz = -rank * 0.046 * spread + 0.038
-      out.sx = 2.86 - rank * 0.048
-      out.sy = 2.62 - rank * 0.042
+      out.x = -rank * 0.135 * spread + 0.32
+      out.y = rank * 0.028 * spread - 0.06
+      out.z = 1.24 - rank * 0.13
+      out.rx = 0.01
+      out.ry = -0.055 - rank * 0.014
+      out.rz = -rank * 0.032 * spread + 0.022
+      out.sx = 2.48 - rank * 0.045
+      out.sy = 2.18 - rank * 0.038
       out.bendY = 0
       out.bendX = 0
-      out.opacity = visible ? clamp01(1 - rank * 0.09) : 0
-      out.light = isHero ? 1.1 : visible ? clamp01(0.86 - rank * 0.09) : 0
+      out.opacity = visible ? clamp01(1 - rank * 0.105) : 0
+      out.light = isHero ? 1.06 : visible ? clamp01(0.80 - rank * 0.095) : 0
       out.maskX = 0
-      out.sheen = isHero ? 0.35 + localT * 0.45 : 0.62
+      out.sheen = isHero ? 0.36 + localT * 0.42 : 0.62
       out.depthBias = isHero ? 0.34 : -rank * 0.02
     }
   }
@@ -638,15 +636,15 @@ export const CARD_FRAGMENT_SHADER = /* glsl */ `
     luma = clamp((luma - 0.5) * (1.14 + hover * 0.08) + 0.5 + hover * 0.03, 0.0, 1.0);
     vec3 color = vec3(luma);
 
-    // Sweeping glass specular highlight boosted subtly on hover
-    float specBand = pow(max(0.0, 1.0 - abs(vUv.x + 0.28 * vUv.y - sheen) * 1.65), 5.5);
-    color = color * light * vCurveShade + vec3(0.065 + hover * 0.065) * specBand * light;
+    // Refined glass specular highlight boosted subtly on hover
+    float specBand = pow(max(0.0, 1.0 - abs(vUv.x + 0.28 * vUv.y - sheen) * 1.75), 6.0);
+    color = color * light * vCurveShade + vec3(0.048 + hover * 0.055) * specBand * light;
 
-    // Architectural hairline border + bright edge on progressive reveal mask
-    float border = smoothstep(-0.012, -0.003, edge);
+    // Crisp, understated architectural hairline border + bright reveal edge
+    float border = smoothstep(-0.011, -0.003, edge);
     float revealEdge = smoothstep(1.0 - maskX - 0.022, 1.0 - maskX, vUv.x) * step(0.005, maskX);
-    color = mix(color, vec3(0.56 + hover * 0.34) * max(0.38, light), border * 0.78);
-    color = mix(color, vec3(0.96), revealEdge * 0.9);
+    color = mix(color, vec3(0.42 + hover * 0.32) * max(0.32, light), border * 0.68);
+    color = mix(color, vec3(0.95), revealEdge * 0.88);
 
     gl_FragColor = vec4(color, opacity * alphaAA);
     #include <colorspace_fragment>
