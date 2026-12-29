@@ -30,7 +30,9 @@ export function Header({ visible, activeRoute, onNavigate }: HeaderProps) {
     <>
       <header
         data-site-header
-        className="fixed top-0 right-0 left-0 z-40 border-b border-white/8 bg-[#050505]/70 backdrop-blur-md transition-[opacity,transform,background-color,border-color,color] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
+        className={`fixed top-0 right-0 left-0 z-40 border-b border-white/8 bg-[#050505]/70 backdrop-blur-md transition-[opacity,transform,background-color,border-color,color] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+          visible ? 'translate-y-0 opacity-100' : '-translate-y-3 opacity-0 pointer-events-none'
+        }`}
       >
         <div className="aintrix-container flex h-16 items-center justify-between gap-6">
           {/* AINTRIX Geometric Brand Mark */}

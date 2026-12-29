@@ -27,12 +27,39 @@ export function ArchitecturalHero({
 }: ArchitecturalHeroProps) {
   const reducedMotion = useReducedMotion()
   const heroRef = useRef<HTMLElement>(null)
+  const cameraRef = useRef<HTMLDivElement>(null)
   const emptyGroundRef = useRef<HTMLDivElement>(null)
   const leftScrimRef = useRef<HTMLDivElement>(null)
   const contentLayerRef = useRef<HTMLDivElement>(null)
   const lakeTitleRef = useRef<HTMLDivElement>(null)
   const progressBarRef = useRef<HTMLDivElement>(null)
   const progressRef = useRef(0)
+  const didPullbackRef = useRef(false)
+
+  // Phase 3 subtle camera pullback (scale 1.04 → 1) when the splash aperture opens
+  useEffect(() => {
+    const cam = cameraRef.current
+    if (!cam) return
+    if (reducedMotion) {
+      cam.style.transform = ''
+      return
+    }
+    if (!active) {
+      cam.style.transform = 'scale(1.04)'
+      return
+    }
+    if (didPullbackRef.current) return
+    didPullbackRef.current = true
+    const { gsap } = getGsap()
+    const tween = gsap.fromTo(
+      cam,
+      { scale: 1.04 },
+      { scale: 1, duration: 1.15, ease: 'power3.out', clearProps: 'transform' },
+    )
+    return () => {
+      tween.kill()
+    }
+  }, [active, reducedMotion])
 
   useEffect(() => {
     const heroEl = heroRef.current
@@ -152,7 +179,7 @@ export function ArchitecturalHero({
         }
       >
         {/* Full-HD 1080p monument emergence frame sequence */}
-        <div className="absolute inset-0">
+        <div ref={cameraRef} className="absolute inset-0 origin-center will-change-transform">
           <BuildingEmergence active={active} progressRef={progressRef} />
         </div>
 

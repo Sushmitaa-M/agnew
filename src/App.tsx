@@ -7,6 +7,7 @@ import { INTRO_SESSION_STORAGE_KEY } from '@/components/intro/constants'
 import { IntroSequence } from '@/components/intro/IntroSequence'
 import { Header } from '@/components/layout/Header'
 import type { AppRoute } from '@/data/aintrixData'
+import { useLenis } from '@/hooks/useLenis'
 import { isSupabaseConfigured } from '@/lib/supabase'
 import { Landing } from '@/pages/Landing'
 import { SubPageView } from '@/pages/SubPages'
@@ -39,6 +40,8 @@ export function App() {
     if (getCurrentRoute() !== '/') return true
     return hasCompletedIntroInSession()
   })
+  const [heroRevealed, setHeroRevealed] = useState<boolean>(() => introComplete)
+  useLenis({ enabled: introComplete })
 
   useEffect(() => {
     const onPopState = () => {
@@ -48,8 +51,13 @@ export function App() {
     return () => window.removeEventListener('popstate', onPopState)
   }, [])
 
+  const handleRevealStart = useCallback(() => {
+    setHeroRevealed(true)
+  }, [])
+
   const handleIntroComplete = useCallback(() => {
     markIntroCompletedInSession()
+    setHeroRevealed(true)
     setIntroComplete(true)
   }, [])
 
@@ -94,16 +102,16 @@ export function App() {
         className="relative min-h-dvh w-full overflow-x-clip bg-[#050505] text-[#FFFFFF]"
       >
         <Header
-          visible={introComplete}
+          visible={heroRevealed}
           activeRoute={route}
           onNavigate={handleNavigate}
         />
 
-        <main aria-hidden={!introComplete} className="relative w-full bg-[#050505]">
+        <main aria-hidden={!heroRevealed} className="relative w-full bg-[#050505]">
           {isHomeRoute ? (
             <>
               <ArchitecturalHero
-                active={introComplete}
+                active={heroRevealed}
                 onExplore={() => handleNavigate('/company', 'philosophy')}
                 onNavigate={handleNavigate}
               />
@@ -118,7 +126,10 @@ export function App() {
         {introComplete && <SiteFooter onNavigate={handleNavigate} />}
 
         {!introComplete && isHomeRoute && (
-          <IntroSequence onComplete={handleIntroComplete} />
+          <IntroSequence
+            onRevealStart={handleRevealStart}
+            onComplete={handleIntroComplete}
+          />
         )}
       </div>
     </MotionConfig>
