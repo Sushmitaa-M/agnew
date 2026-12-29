@@ -10,7 +10,7 @@ interface SiteFooterProps {
  */
 export function SiteFooter({ onNavigate }: SiteFooterProps) {
   return (
-    <footer className="relative border-t border-white/15 bg-[#050505] pt-16 pb-10 text-white">
+    <footer className="relative z-20 border-t border-white/15 bg-[#050505] pt-16 pb-10 text-white">
       <div className="aintrix-container">
         <div className="grid grid-cols-1 gap-12 border-b border-white/10 pb-14 md:grid-cols-12">
           {/* Corporate Identity */}

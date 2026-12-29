@@ -30,11 +30,16 @@ const smooth = (v: number) => {
  * rising from the bottom (p = 0) to cleanly above the top edge (p = 1).
  * Uses non-harmonic frequencies so crests and ripples never look repetitive.
  */
-function buildFluidPath(p: number, time: number): string {
-  const segments = 40
+function buildFluidPath(
+  p: number,
+  time: number,
+  hoverX: number,
+  hoverStrength: number,
+): string {
+  const segments = 44
   const envelope = Math.sin(clamp01(p) * Math.PI)
   // High-drama organic amplitude that tapers flat once the wave clears the top edge
-  const amp = (0.02 + 0.21 * envelope)
+  const amp = 0.02 + 0.21 * envelope
   const baseY = 1.2 - clamp01(p) * 1.48
   const scrollPhase = p * 6.4
 
@@ -52,7 +57,14 @@ function buildFluidPath(p: number, time: number): string {
       Math.sin(u * Math.PI * 9.4 + scrollPhase * 1.7 + time * 1.9 + 0.6) * 0.2 +
       Math.sin(u * Math.PI * 14.5 - time * 2.3) * 0.08 +
       bias
-    const y = baseY - wave * amp
+
+    // Interactive hover liquid crest rising smoothly under cursor X
+    const dist = u - hoverX
+    const gaussian = Math.exp(-dist * dist * 24)
+    const hoverRipple =
+      gaussian * (0.14 + 0.04 * Math.sin(dist * 28 - time * 5.2)) * hoverStrength
+
+    const y = baseY - wave * amp - hoverRipple
     pts.push([x, y])
   }
 
@@ -111,17 +123,23 @@ export function FluidPartnershipsSection({
     const state = { p: 0 }
     let t = 0
     let active = false
+    const ptrTarget = { x: 0.5, y: 0.5, strength: 0 }
+    const ptrSmooth = { x: 0.5, y: 0.5, strength: 0 }
 
     function paint() {
       const p = clamp01(state.p)
       const fluidP = smooth(p / 0.86)
-      clipNode!.setAttribute('d', buildFluidPath(fluidP, t))
+      clipNode!.setAttribute(
+        'd',
+        buildFluidPath(fluidP, t, ptrSmooth.x, ptrSmooth.strength),
+      )
 
-      // Crisp architectural image motion with zero white/transparent overlay
+      // Crisp architectural image motion + gentle hover parallax
       const easeP = smooth(p)
-      const scale = 1.18 - 0.18 * easeP
-      const yPct = 12 - 12 * easeP
-      img!.style.transform = `translate3d(0, ${yPct.toFixed(2)}%, 0) scale(${scale.toFixed(4)})`
+      const scale = 1.18 - 0.18 * easeP + ptrSmooth.strength * 0.025
+      const yPct = 12 - 12 * easeP + (ptrSmooth.y - 0.5) * -2.2 * ptrSmooth.strength
+      const xPct = (ptrSmooth.x - 0.5) * -2.2 * ptrSmooth.strength
+      img!.style.transform = `translate3d(${xPct.toFixed(2)}%, ${yPct.toFixed(2)}%, 0) scale(${scale.toFixed(4)})`
 
       // 0.32–0.58: Label line extends + masked text slides in
       const lbl = smooth((p - 0.32) / 0.24)
@@ -161,11 +179,32 @@ export function FluidPartnershipsSection({
       }
     }
 
-    // Gentle living liquid ripple only while section is visible and mid-reveal
+    const onPointerMove = (e: PointerEvent) => {
+      const rect = section.getBoundingClientRect()
+      if (!rect.width || !rect.height) return
+      ptrTarget.x = clamp01((e.clientX - rect.left) / rect.width)
+      ptrTarget.y = clamp01((e.clientY - rect.top) / rect.height)
+      ptrTarget.strength = 1
+    }
+    const onPointerLeave = () => {
+      ptrTarget.strength = 0
+    }
+    section.addEventListener('pointermove', onPointerMove, { passive: true })
+    section.addEventListener('pointerleave', onPointerLeave)
+
+    // Smooth live liquid ripple + pointer damping whenever section is visible
     const tick = (_time: number, delta: number) => {
-      if (!active || state.p <= 0.005 || state.p >= 0.96) return
-      t += Math.min(0.05, delta / 1000)
-      paint()
+      const dt = Math.min(0.05, delta / 1000)
+      ptrSmooth.x += (ptrTarget.x - ptrSmooth.x) * 0.1
+      ptrSmooth.y += (ptrTarget.y - ptrSmooth.y) * 0.1
+      ptrSmooth.strength += (ptrTarget.strength - ptrSmooth.strength) * 0.08
+
+      const needsHover = ptrSmooth.strength > 0.005 || ptrTarget.strength > 0.005
+      if (!active && !needsHover) return
+      if (state.p > 0.005 && state.p < 0.96) {
+        t += dt
+      }
+      if (active || needsHover) paint()
     }
     gsap.ticker.add(tick)
 
@@ -192,6 +231,8 @@ export function FluidPartnershipsSection({
 
     return () => {
       cancelAnimationFrame(raf)
+      section.removeEventListener('pointermove', onPointerMove)
+      section.removeEventListener('pointerleave', onPointerLeave)
       gsap.ticker.remove(tick)
       tween.scrollTrigger?.kill()
       tween.kill()
@@ -227,6 +268,7 @@ export function FluidPartnershipsSection({
           className="fp-bg-img"
         />
         <div className="fp-scrim" aria-hidden="true" />
+        <div className="fp-bottom-fade" aria-hidden="true" />
 
         <div className="aintrix-container fp-content">
           <p className="fp-label">
@@ -252,8 +294,9 @@ export function FluidPartnershipsSection({
           </h2>
 
           <p ref={descRef} className="fp-desc">
-            We work with students, faculty and industry partners to identify problems,
-            design pilots and test ideas in the field.
+            AINTRIX seeks to collaborate with colleges, universities, students, faculty and
+            institutional partners to explore research opportunities, develop pilot initiatives
+            and connect knowledge with practical enterprise development.
           </p>
 
           <button

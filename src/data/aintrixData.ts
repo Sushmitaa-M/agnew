@@ -77,13 +77,13 @@ export const BRAND_CONTENT = {
   philosophy: {
     label: 'OUR PHILOSOPHY',
     headline: 'IDEAS ARE THE BEGINNING.\nEXECUTION BUILDS THE FUTURE.',
-    body: 'AINTRIX operates as an institutional venture builder—turning foundational concepts into structured, enduring enterprises across creative infrastructure, enterprise systems, and frontier exploration.',
+    body: 'AINTRIX builds and develops businesses by connecting ideas, people and capabilities. Through ownership, disciplined execution and collaboration, we work to transform opportunities into functioning enterprises. Our approach brings together engineering, creative infrastructure and shared operational capabilities to establish the foundations for sustainable business growth.',
   },
   ecosystem: {
     label: 'THE AINTRIX ECOSYSTEM',
     headline: 'A PLATFORM TO\nBUILD MULTIPLE BUSINESSES.',
     supporting:
-      'Operating ventures, emerging businesses, industry programmes and institutional partnerships — all within one integrated ecosystem.',
+      'Three distinct organisations connected by a shared vision of enterprise development, creative infrastructure and technological execution.',
   },
   industries: {
     label: 'OUR FRONTIER INDUSTRIES',
@@ -94,14 +94,15 @@ export const BRAND_CONTENT = {
   ventureStudio: {
     label: 'AINTRIX VENTURE STUDIO',
     headline: 'FROM POSSIBILITY\nTO ENTERPRISE.',
-    supporting: 'A structured pathway to explore, build, test and scale new businesses.',
+    supporting:
+      'The AINTRIX Venture Studio brings together innovators, founders and experienced operators to explore opportunities and develop new enterprises.',
   },
   institutions: {
     label: 'INSTITUTIONAL PARTNERSHIPS',
-    headline: 'BUILDING WITH\nINSTITUTIONS.',
-    cta: 'START A PARTNERSHIP.',
+    headline: 'Research into practice.',
+    cta: 'Partner with us',
     summary:
-      'AINTRIX collaborates with academic and industry institutions to bridge structured research, student engagement, and real-world venture execution across seven exploration and capability areas.',
+      'AINTRIX seeks to collaborate with colleges, universities, students, faculty and institutional partners to explore research opportunities, develop pilot initiatives and connect knowledge with practical enterprise development.',
     provides: [
       'Structured venture methodology and architectural execution frameworks',
       'Access to ecosystem mentorship across RYZEWORKS and SHADOWS SPHERE',
@@ -120,9 +121,9 @@ export const BRAND_CONTENT = {
   },
   team: {
     label: 'FOUNDING TEAM',
-    headline: 'THE PEOPLE\nBEHIND AINTRIX.',
+    headline: 'The People Behind AINTRIX',
     supporting:
-      'A young and ambitious founding team with a long-term vision to build enduring businesses.',
+      'The founding team brings together the capabilities and expertise behind AINTRIX’s enterprise-building vision.',
   },
   closing: {
     headline: 'THE FUTURE IS\nSOMETHING WE BUILD.',
@@ -136,44 +137,53 @@ export const VENTURES: VentureSpec[] = [
   {
     id: 'aintrix',
     name: 'AINTRIX',
-    category: 'Parent organisation and enterprise-building structure.',
+    category: 'Parent Organisation & Enterprise Development',
     route: '/company',
     summary:
-      'AINTRIX GLOBAL PRIVATE LIMITED serves as the architectural parent structure—originating, owning, and scaling multi-disciplinary ventures through disciplined execution.',
+      'Building and developing enterprises through strategic direction, ownership and disciplined execution.',
     architecturalIdentity: 'Central monumental tower & cantilevered headquarters core.',
     pillars: [
-      'Long-term venture ownership and governance',
-      'Cross-venture capital and operational architecture',
-      'Frontier research and institutional collaboration',
+      'Enterprise development',
+      'Strategic direction and business planning',
+      'Venture building',
+      'Operational infrastructure',
+      'Institutional collaboration',
+      'Frontier industry exploration',
     ],
   },
   {
     id: 'ryzeworks',
     name: 'RYZEWORKS',
-    category: 'Creative Infrastructure',
+    category: 'Creative Infrastructure & Brand Development',
     established: 'Established: 2024.',
     route: '/ventures/ryzeworks',
     summary:
-      'RYZEWORKS builds creative infrastructure within the AINTRIX ecosystem—establishing structured foundations for brand architecture, media systems, and spatial design execution.',
+      'Developing creative infrastructure within the AINTRIX ecosystem.',
     architecturalIdentity: 'Brushed silver architectural wing, modern glass facade & horizontal structural rhythm.',
     pillars: [
-      'Creative Infrastructure systems and design architecture',
-      'Brand identity and spatial storytelling frameworks',
-      'Coordinated support across ecosystem ventures',
+      'Brand strategy and identity',
+      'Creative direction',
+      'Digital experiences',
+      'Media and visual communication',
+      'Content development',
+      'Spatial design',
     ],
   },
   {
     id: 'shadows-sphere',
     name: 'SHADOWS SPHERE',
-    category: 'Enterprise Systems',
+    category: 'Enterprise IT & Digital Systems',
     route: '/ventures/shadows-sphere',
     summary:
-      'SHADOWS SPHERE focuses on enterprise systems within the AINTRIX ecosystem—engineering resilient operational, digital, and organisational foundations for scalable businesses.',
+      'Establishing digital and operational foundations that support businesses.',
     architecturalIdentity: 'Dark metallic monumental volumes, recessed openings & vertical structural authority.',
     pillars: [
-      'Enterprise Systems architecture and operational tooling',
-      'Scalable infrastructure for emerging ecosystem ventures',
-      'Disciplined security, reliability, and systems engineering',
+      'Software and application development',
+      'Enterprise technology',
+      'Digital transformation',
+      'System integration',
+      'Workflow automation',
+      'Digital infrastructure',
     ],
   },
 ]
@@ -290,7 +300,7 @@ export const VENTURE_PATHWAYS: VenturePathwaySpec[] = [
     title: '01 — SUBMIT AN INNOVATION',
     shortLabel: 'SUBMIT AN INNOVATION',
     description:
-      'Present a foundational technical concept, research thesis, or structural market opportunity for structured evaluation inside the AINTRIX Venture Studio.',
+      'Share an innovative idea, identify a problem and present a proposed solution.',
     ctaLabel: 'SUBMIT INNOVATION BRIEF',
     route: '/venture-studio/submit-innovation',
     architectureNote: 'Concept intake & structural feasibility review',
@@ -301,7 +311,7 @@ export const VENTURE_PATHWAYS: VenturePathwaySpec[] = [
     title: '02 — JOIN A VENTURE',
     shortLabel: 'JOIN A VENTURE',
     description:
-      'Contribute engineering, design, or operational execution inside an active ecosystem initiative across RYZEWORKS, SHADOWS SPHERE, or studio cohorts.',
+      'Bring your skills, expertise and experience to an existing venture within the AINTRIX ecosystem.',
     ctaLabel: 'EXPLORE STUDIO ROLES',
     route: '/venture-studio/join-venture',
     architectureNote: 'Multidisciplinary execution & builder integration',
@@ -312,7 +322,7 @@ export const VENTURE_PATHWAYS: VenturePathwaySpec[] = [
     title: '03 — BUILD A VENTURE',
     shortLabel: 'BUILD A VENTURE',
     description:
-      'Co-architect a new business from zero to operational validation with shared infrastructure, creative systems, and enterprise tooling.',
+      'Explore the opportunity to develop and establish a new business within the Venture Studio.',
     ctaLabel: 'INITIATE VENTURE BUILD',
     route: '/venture-studio/build-venture',
     architectureNote: 'Co-creation, prototyping & operational launch',
@@ -323,7 +333,7 @@ export const VENTURE_PATHWAYS: VenturePathwaySpec[] = [
     title: '04 — LEAD A VENTURE',
     shortLabel: 'LEAD A VENTURE',
     description:
-      'Step forward as a founding operator to assume long-term stewardship, governance, and scale execution of a studio-born enterprise.',
+      'Bring your leadership and operational experience to the development and management of a venture.',
     ctaLabel: 'APPLY FOR LEADERSHIP',
     route: '/venture-studio/lead-venture',
     architectureNote: 'Executive stewardship & enterprise scaling',

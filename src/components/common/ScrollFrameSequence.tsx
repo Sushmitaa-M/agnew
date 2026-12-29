@@ -217,7 +217,7 @@ export function ScrollFrameSequence({
         canvas.height = nextHeight
       }
       ctx.imageSmoothingEnabled = true
-      ctx.imageSmoothingQuality = 'medium'
+      ctx.imageSmoothingQuality = 'high'
       forceRedraw = true
 
       if (overlayFrame) {
@@ -262,16 +262,16 @@ export function ScrollFrameSequence({
     }
 
     const renderFrame = (frameValue: number) => {
-      const baseIndex = Math.max(0, Math.min(lastFrame, Math.floor(frameValue)))
-      const nextIndex = Math.min(lastFrame, baseIndex + 1)
-      const frac = frameValue - baseIndex
-
-      const primaryLoadedIdx = findNearestLoaded(loadedImages, baseIndex, frameCount)
+      // Snap cleanly to the nearest loaded Full-HD frame instead of alpha-blending
+      // two frames together — prevents ghosting/blur on sharp architectural edges & text.
+      const nearestIndex = Math.max(0, Math.min(lastFrame, Math.round(frameValue)))
+      const primaryLoadedIdx = findNearestLoaded(loadedImages, nearestIndex, frameCount)
       if (primaryLoadedIdx === -1) return false
 
       const primaryImg = loadedImages[primaryLoadedIdx]
       if (!primaryImg) return false
 
+      ctx.globalAlpha = 1
       drawCoverImage(
         ctx,
         primaryImg,
@@ -281,30 +281,6 @@ export function ScrollFrameSequence({
         portraitSafeWidthRatio,
       )
 
-      const targetProgress = reducedMotion
-        ? 1
-        : Math.max(0, Math.min(1, progressRef.current ?? 0))
-      const targetDelta = Math.abs(targetProgress * lastFrame - frameValue)
-      if (
-        !reducedMotion &&
-        targetDelta <= 1.2 &&
-        frac > 0.08 &&
-        frac < 0.92 &&
-        nextIndex !== baseIndex &&
-        loadedImages[baseIndex] &&
-        loadedImages[nextIndex]
-      ) {
-        drawCoverImage(
-          ctx,
-          loadedImages[nextIndex] as HTMLImageElement,
-          canvasPixelWidth,
-          canvasPixelHeight,
-          frac,
-          portraitSafeWidthRatio,
-        )
-      }
-
-      ctx.globalAlpha = 1
       return true
     }
 

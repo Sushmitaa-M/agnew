@@ -149,7 +149,8 @@ export function VentureStudioAccordion({
             </span>
           </h2>
           <p className="vs-desc vs-meta-reveal">
-            Bring a research idea, join a team or take the lead on a new company.
+            The AINTRIX Venture Studio brings together innovators, founders and experienced
+            operators to explore opportunities and develop new enterprises.
           </p>
           <button
             type="button"

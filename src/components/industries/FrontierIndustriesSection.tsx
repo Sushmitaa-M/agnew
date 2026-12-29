@@ -24,15 +24,6 @@ import {
 } from '@/data/aintrixData'
 import { useReducedMotion } from '@/hooks/useReducedMotion'
 
-const FORMATION_LABELS = [
-  'CURVED CAROUSEL',
-  'ORBITAL RING',
-  '3D GRID',
-  'CYLINDRICAL ROLL',
-  'CARD FIELD',
-  'DEPTH TRAIL',
-] as const
-
 const PHILOSOPHY_SPLIT = 0.46
 const HORIZONTAL_START = 0.68
 const PHILOSOPHY_STATEMENT = 'Ideas are the beginning. Execution builds the future.'
@@ -140,6 +131,7 @@ export function FrontierIndustriesSection({
   const hoveredRowRef = useRef<number | null>(null)
 
   const [activeIndex, setActiveIndex] = useState(0)
+  const [expandedVenture, setExpandedVenture] = useState(0)
   const [selectedIndustry, setSelectedIndustry] = useState<IndustrySpec | null>(null)
   const [briefOriginRect, setBriefOriginRect] = useState<CinematicBriefOrigin | null>(null)
   const [webglFailed, setWebglFailed] = useState(false)
@@ -925,11 +917,6 @@ export function FrontierIndustriesSection({
             }}
           >
             <div ref={stageTopRef} className="fi-stage-top">
-              <span className="fi-counter">
-                <span>{current.number} / 06</span>
-                <span className="fi-counter-sep" aria-hidden="true" />
-                <span className="fi-counter-phase">{FORMATION_LABELS[activeIndex]}</span>
-              </span>
               <button
                 type="button"
                 className="fi-all-briefs"
@@ -1006,36 +993,60 @@ export function FrontierIndustriesSection({
           </div>
         </div>
 
-        {/* Full Our Philosophy + Corporate Overview content (matches uploaded Screenshot 2) */}
+        {/* Full Our Philosophy + sleek expandable venture rows */}
         <div ref={philContentRef} className="fip-content">
-          <p className="fip-label">02 / Our philosophy</p>
+          <p className="fip-label">Our philosophy</p>
           <h2 className="fip-heading">
             IDEAS ARE THE BEGINNING.
             <br />
             EXECUTION BUILDS THE FUTURE.
           </h2>
           <p className="fip-lead">
-            AINTRIX GLOBAL PRIVATE LIMITED serves as the parent venture structure
-            overseeing operating businesses (RYZEWORKS and SHADOWS SPHERE), frontier
-            exploration across six domains, and institutional partnerships.
+            {BRAND_CONTENT.philosophy.body}
           </p>
 
-          <div className="fip-ventures">
-            {VENTURES.map((v) => (
-              <article key={v.id} className="fip-venture-card">
-                <h3 className="fip-venture-name">{v.name}</h3>
-                <p className="fip-venture-cat">{v.category}</p>
-                <p className="fip-venture-summary">{v.summary}</p>
-              </article>
-            ))}
+          <div className="fip-venture-rows">
+            {VENTURES.map((v, i) => {
+              const isOpen = expandedVenture === i
+              return (
+                <button
+                  key={v.id}
+                  type="button"
+                  className="fip-venture-row"
+                  data-open={isOpen || undefined}
+                  aria-expanded={isOpen}
+                  onMouseEnter={() => setExpandedVenture(i)}
+                  onFocus={() => setExpandedVenture(i)}
+                  onClick={() => {
+                    if (isOpen) {
+                      onNavigate(v.route)
+                    } else {
+                      setExpandedVenture(i)
+                    }
+                  }}
+                >
+                  <span className="fip-vr-left">
+                    <span className="fip-vr-name">{v.name}</span>
+                    {isOpen && <span className="fip-vr-sub">{v.category}</span>}
+                  </span>
+                  <span className="fip-vr-right">
+                    {isOpen ? v.summary : v.category}
+                  </span>
+                  <span className="fip-vr-icon" aria-hidden="true">
+                    {isOpen ? '—' : '→'}
+                  </span>
+                </button>
+              )
+            })}
           </div>
 
           <button
             type="button"
-            className="fip-cta"
+            className="fip-text-cta"
             onClick={() => onNavigate('/company')}
           >
-            Inside AINTRIX <Arrow />
+            <span>Inside AINTRIX</span>
+            <Arrow />
           </button>
         </div>
 

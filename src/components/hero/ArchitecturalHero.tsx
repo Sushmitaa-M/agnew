@@ -27,8 +27,10 @@ export function ArchitecturalHero({
 }: ArchitecturalHeroProps) {
   const reducedMotion = useReducedMotion()
   const heroRef = useRef<HTMLElement>(null)
+  const emptyGroundRef = useRef<HTMLDivElement>(null)
   const leftScrimRef = useRef<HTMLDivElement>(null)
   const contentLayerRef = useRef<HTMLDivElement>(null)
+  const lakeTitleRef = useRef<HTMLDivElement>(null)
   const progressBarRef = useRef<HTMLDivElement>(null)
   const progressRef = useRef(0)
 
@@ -37,20 +39,22 @@ export function ArchitecturalHero({
     if (!heroEl) return
 
     const contentLayer = contentLayerRef.current
+    const emptyGround = emptyGroundRef.current
+    const lakeTitle = lakeTitleRef.current
     const leftScrim = leftScrimRef.current
     const progressBar = progressBarRef.current
 
     if (reducedMotion) {
       progressRef.current = 1
+      if (emptyGround) emptyGround.style.opacity = '0'
       if (contentLayer) {
         contentLayer.style.opacity = '1'
         contentLayer.style.transform = ''
         contentLayer.style.visibility = 'visible'
         contentLayer.removeAttribute('aria-hidden')
       }
-      if (leftScrim) {
-        leftScrim.style.opacity = '1'
-      }
+      if (lakeTitle) lakeTitle.style.opacity = '0'
+      if (leftScrim) leftScrim.style.opacity = '1'
       return
     }
 
@@ -59,14 +63,23 @@ export function ArchitecturalHero({
     const applyScrollVisuals = (progress: number) => {
       progressRef.current = progress
 
-      // Smoothly lift & dissolve editorial overlay early in scroll to reveal RYZEWORKS & full monument
-      const overlayT = smoothstep01((progress - 0.06) / 0.34)
-      const contentOpacity = 1 - overlayT
+      // Smoothly dissolve the minimal empty architectural ground into the rising
+      // 120-frame building emergence sequence as the visitor begins scrolling.
+      const groundOut = smoothstep01((progress - 0.02) / 0.24)
+      if (emptyGround) {
+        emptyGround.style.opacity = String(1 - groundOut)
+        emptyGround.style.transform = `scale(${(1 + groundOut * 0.04).toFixed(4)})`
+        emptyGround.style.visibility = groundOut < 0.99 ? 'visible' : 'hidden'
+      }
 
+      // Smoothly dissolve the initial left-aligned hero block so all 3 buildings
+      // (RYZEWORKS, AINTRIX, SHADOWS SPHERE) stand 100% unobstructed.
+      const outT = smoothstep01((progress - 0.05) / 0.30)
       if (contentLayer) {
-        contentLayer.style.opacity = String(contentOpacity)
-        contentLayer.style.transform = `translate3d(0, ${(-28 * overlayT).toFixed(2)}px, 0)`
-        if (contentOpacity < 0.04) {
+        const op = 1 - outT
+        contentLayer.style.opacity = String(op)
+        contentLayer.style.transform = `translate3d(0, ${(18 * outT).toFixed(2)}px, 0)`
+        if (op < 0.03) {
           contentLayer.style.visibility = 'hidden'
           contentLayer.setAttribute('aria-hidden', 'true')
         } else {
@@ -75,8 +88,17 @@ export function ArchitecturalHero({
         }
       }
 
+      // Slightly taller bottom gradient scrim so white lake copy & CTAs read razor-sharp
+      const inT = smoothstep01((progress - 0.16) / 0.34)
+      if (lakeTitle) {
+        lakeTitle.style.opacity = String(inT)
+        lakeTitle.style.transform = `translate3d(-50%, ${((1 - inT) * 24).toFixed(2)}px, 0)`
+        lakeTitle.style.visibility = inT > 0.02 ? 'visible' : 'hidden'
+        lakeTitle.style.pointerEvents = inT > 0.5 ? 'auto' : 'none'
+      }
+
       if (leftScrim) {
-        leftScrim.style.opacity = String(1 - 0.85 * overlayT)
+        leftScrim.style.opacity = String(Math.max(0, 0.9 - 0.9 * outT))
       }
 
       if (progressBar) {
@@ -89,7 +111,7 @@ export function ArchitecturalHero({
         trigger: heroEl,
         start: 'top top',
         end: 'bottom bottom',
-        scrub: true,
+        scrub: 0.25,
         invalidateOnRefresh: true,
         onUpdate: (self) => {
           applyScrollVisuals(self.progress)
@@ -134,18 +156,40 @@ export function ArchitecturalHero({
           <BuildingEmergence active={active} progressRef={progressRef} />
         </div>
 
-        {/* Left editorial readability scrim without hiding the monument */}
+        {/* Clean empty architectural ground shown at scroll=0 before buildings rise */}
+        {!reducedMotion && (
+          <div
+            ref={emptyGroundRef}
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 z-[5] origin-center will-change-[opacity,transform]"
+            style={{
+              background:
+                'radial-gradient(ellipse 90% 44% at 62% 72%, rgba(255,255,255,0.065) 0%, rgba(16,17,20,0.9) 50%, #040405 100%), linear-gradient(180deg, #030304 0%, #08090b 65%, #040405 100%)',
+            }}
+          >
+            {/* Soft atmospheric mist (no hard horizon line) */}
+            <div
+              className="absolute inset-x-0 top-[54%] h-[22%]"
+              style={{
+                background:
+                  'radial-gradient(ellipse 58% 100% at 60% 80%, rgba(255,255,255,0.065) 0%, transparent 72%)',
+              }}
+            />
+          </div>
+        )}
+
+        {/* Balanced left readability scrim that keeps the entire rising monument clear */}
         <div
           ref={leftScrimRef}
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-r from-[#050505]/92 via-[#050505]/45 to-transparent lg:via-[#050505]/30"
+          className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-r from-[#050505]/76 via-[#050505]/26 to-transparent lg:via-[#050505]/18"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-32 bg-gradient-to-t from-[#050505] to-transparent"
+          className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-56 bg-gradient-to-t from-[#050505] via-[#050505]/70 to-transparent"
         />
 
-        <div ref={contentLayerRef} className="relative z-20 h-full w-full">
+        <div ref={contentLayerRef} className="relative z-20 h-full w-full will-change-transform">
           <HeroContent
             visible={active}
             onExplore={onExplore}
@@ -155,6 +199,39 @@ export function ArchitecturalHero({
               }
             })}
           />
+        </div>
+
+        {/* Crisp centered 2-line headline + CTAs tucked cleanly inside the bottom lake */}
+        <div
+          ref={lakeTitleRef}
+          className="pointer-events-none absolute bottom-14 left-1/2 z-20 hidden w-full max-w-4xl px-6 text-center opacity-0 will-change-transform sm:block"
+          style={{ visibility: 'hidden' }}
+        >
+          <p className="font-display text-[clamp(1.2rem,2.15vw,2.05rem)] leading-[1.06] font-medium tracking-[-0.028em] text-white uppercase [text-shadow:0_2px_24px_rgba(0,0,0,0.9)]">
+            <span className="block whitespace-nowrap">WE BUILD THE STRUCTURES</span>
+            <span className="block whitespace-nowrap">BEHIND WHAT COMES NEXT.</span>
+          </p>
+          <div className="pointer-events-auto mt-3 flex items-center justify-center gap-3">
+            <button
+              type="button"
+              onClick={onExplore}
+              className="cursor-pointer border border-white bg-white px-5 py-2 font-mono text-[10px] font-medium tracking-[0.18em] text-[#050505] uppercase transition-colors hover:bg-[#F2F2F0]"
+            >
+              {BRAND_CONTENT.hero.primaryCta}
+            </button>
+            <button
+              type="button"
+              onClick={() =>
+                (onNavigate ?? ((_r, id) => id && document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })))(
+                  '/ventures',
+                  'ecosystem',
+                )
+              }
+              className="cursor-pointer border border-white/30 bg-[#0d0e10]/85 px-5 py-2 font-mono text-[10px] tracking-[0.18em] text-white uppercase backdrop-blur-xs transition-colors hover:border-white"
+            >
+              {BRAND_CONTENT.hero.secondaryCta}
+            </button>
+          </div>
         </div>
 
         {!reducedMotion && (

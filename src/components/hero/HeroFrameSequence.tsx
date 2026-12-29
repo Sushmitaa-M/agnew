@@ -30,8 +30,8 @@ export function HeroFrameSequence({
       progressRef={progressRef}
       active={active}
       staticFrameIndex={HERO_FRAME_COUNT - 1}
-      damping={14}
-      maxConcurrentLoads={4}
+      damping={18}
+      maxConcurrentLoads={8}
       startDelayMs={0}
       posterAlt="AINTRIX architectural monument emergence"
       onDampedProgress={onDampedProgress}

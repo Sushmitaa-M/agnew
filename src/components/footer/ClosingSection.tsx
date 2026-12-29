@@ -29,7 +29,7 @@ export function ClosingSection({ onNavigate }: ClosingSectionProps) {
       id="closing"
       ref={sectionRef}
       aria-label="Closing Statement"
-      className="relative overflow-hidden border-t border-black/10 bg-[#FAFAF8] py-28 sm:py-36"
+      className="closing-rise-sheet relative flex min-h-[68svh] items-center overflow-hidden border-t border-black/10 bg-[#FAFAF8] py-24 sm:py-28"
     >
       {/* Subtle Architectural Horizon Glow */}
       <div
@@ -43,17 +43,17 @@ export function ClosingSection({ onNavigate }: ClosingSectionProps) {
       />
 
       <div className="aintrix-container relative z-10 text-center">
-        <p className="font-mono text-[11px] tracking-[0.3em] text-[#5C6068] uppercase">
+        <p className="closing-rise-item font-mono text-[11px] tracking-[0.3em] text-[#5C6068] uppercase">
           {BRAND_CONTENT.closing.supporting}
         </p>
 
         <SplitText
           as="h2"
           text={BRAND_CONTENT.closing.headline}
-          className="mx-auto mt-5 max-w-4xl font-display text-[clamp(2.2rem,5.2vw,4.8rem)] leading-[1.02] font-medium tracking-[-0.03em] text-[#0A0A0A]"
+          className="closing-rise-item mx-auto mt-5 max-w-4xl font-display text-[clamp(2.2rem,5.2vw,4.8rem)] leading-[1.02] font-medium tracking-[-0.03em] text-[#0A0A0A]"
         />
 
-        <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
+        <div className="closing-rise-item mt-10 flex flex-wrap items-center justify-center gap-4">
           <button
             type="button"
             onClick={() => onNavigate('/venture-studio', 'venture-studio')}

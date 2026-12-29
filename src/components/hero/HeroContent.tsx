@@ -46,11 +46,11 @@ export function HeroContent({ visible, onExplore, onNavigate }: HeroContentProps
   return (
     <div
       ref={wrapRef}
-      className="pointer-events-none relative z-20 flex min-h-dvh w-full flex-col justify-end pt-24 pb-10 sm:justify-center sm:pb-14"
+      className="pointer-events-none relative z-20 flex min-h-dvh w-full flex-col justify-end pt-24 pb-10 sm:justify-center sm:pb-12"
     >
       <div className="aintrix-container">
-        <div className="pointer-events-auto max-w-xl lg:max-w-[36rem]">
-          <p className="mb-4 font-mono text-[11px] tracking-[0.28em] text-[#AFAFAF] uppercase">
+        <div className="pointer-events-auto max-w-lg lg:max-w-[31rem]">
+          <p className="mb-3 font-mono text-[11px] tracking-[0.28em] text-[#D2D4D8] uppercase [text-shadow:0_1px_14px_rgba(0,0,0,0.65)]">
             {BRAND_CONTENT.hero.label}
           </p>
 
@@ -60,16 +60,16 @@ export function HeroContent({ visible, onExplore, onNavigate }: HeroContentProps
               text={BRAND_CONTENT.hero.headline}
               immediate
               delay={0.05}
-              className="font-display text-[clamp(2.15rem,4.3vw,4.1rem)] leading-[1.03] font-medium tracking-[-0.03em] text-white"
+              className="font-display text-[clamp(2rem,3.6vw,3.55rem)] leading-[1.03] font-medium tracking-[-0.03em] text-white [text-shadow:0_2px_24px_rgba(0,0,0,0.65)]"
             />
           )}
 
           <div ref={metaRef}>
-            <p className="mt-5 max-w-md text-sm leading-relaxed text-[#D7D7D7] sm:text-base">
+            <p className="mt-4 max-w-md text-sm leading-relaxed text-[#E2E3E6] sm:text-[15px] [text-shadow:0_1px_14px_rgba(0,0,0,0.65)]">
               {BRAND_CONTENT.hero.supporting}
             </p>
 
-            <div className="mt-8 flex flex-wrap items-center gap-3.5">
+            <div className="mt-6 flex flex-wrap items-center gap-3">
               <button
                 type="button"
                 onClick={onExplore}
