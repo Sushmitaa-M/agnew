@@ -41,7 +41,7 @@ export function App() {
     return hasCompletedIntroInSession()
   })
   const [heroRevealed, setHeroRevealed] = useState<boolean>(() => introComplete)
-  useLenis({ enabled: introComplete })
+  useLenis({ enabled: introComplete, resetKey: route })
 
   useEffect(() => {
     const onPopState = () => {
@@ -62,17 +62,9 @@ export function App() {
   }, [])
 
   const handleNavigate = useCallback((nextRoute: AppRoute, sectionId?: string) => {
-    const isHomeAnchor =
-      sectionId &&
-      (nextRoute === '/' ||
-        nextRoute === '/company' ||
-        nextRoute === '/ventures' ||
-        nextRoute === '/industries' ||
-        nextRoute === '/venture-studio' ||
-        nextRoute === '/people' ||
-        nextRoute === '/partners')
+    const isHomeAnchor = Boolean(sectionId && nextRoute === '/')
 
-    if (isHomeAnchor) {
+    if (isHomeAnchor && sectionId) {
       if (window.location.pathname !== '/') {
         window.history.pushState({}, '', '/')
         setRoute('/')
@@ -90,7 +82,11 @@ export function App() {
       window.history.pushState({}, '', nextRoute)
       setRoute(nextRoute)
     }
-    window.scrollTo({ top: 0, behavior: 'smooth' })
+    // Reset instantaneously to the top on page route changes so Lenis / ScrollTrigger
+    // never leave the user stranded at the footer of a shorter destination page.
+    window.scrollTo({ top: 0, left: 0, behavior: 'auto' })
+    document.documentElement.scrollTop = 0
+    document.body.scrollTop = 0
   }, [])
 
   const isHomeRoute = route === '/'
@@ -112,7 +108,7 @@ export function App() {
             <>
               <ArchitecturalHero
                 active={heroRevealed}
-                onExplore={() => handleNavigate('/company', 'philosophy')}
+                onExplore={() => handleNavigate('/', 'philosophy')}
                 onNavigate={handleNavigate}
               />
               <Landing go={handleNavigate} />

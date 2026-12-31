@@ -56,7 +56,7 @@ export function ClosingSection({ onNavigate }: ClosingSectionProps) {
         <div className="closing-rise-item mt-10 flex flex-wrap items-center justify-center gap-4">
           <button
             type="button"
-            onClick={() => onNavigate('/venture-studio', 'venture-studio')}
+            onClick={() => onNavigate('/venture-studio')}
             className="cursor-pointer border border-[#0A0A0A] bg-[#0A0A0A] px-7 py-3.5 font-mono text-xs font-medium tracking-[0.2em] text-white uppercase transition-colors hover:bg-[#222222]"
           >
             {BRAND_CONTENT.closing.primaryCta}

@@ -79,7 +79,7 @@ export function HeroContent({ visible, onExplore, onNavigate }: HeroContentProps
               </button>
               <button
                 type="button"
-                onClick={() => onNavigate('/ventures', 'ecosystem')}
+                onClick={() => onNavigate('/', 'ecosystem')}
                 className="cursor-pointer border border-white/25 bg-[#111111]/75 px-6 py-3 font-mono text-xs tracking-[0.18em] text-white uppercase backdrop-blur-xs transition-colors hover:border-white"
               >
                 {BRAND_CONTENT.hero.secondaryCta}

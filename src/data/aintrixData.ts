@@ -12,6 +12,7 @@ export type AppRoute =
   | '/partners'
   | '/investors'
   | '/insights'
+  | `/insights/${string}`
   | '/careers'
   | '/contact'
   | '/privacy'
@@ -381,12 +382,12 @@ export const LEADERSHIP_ROLES: LeadershipRoleSpec[] = [
 
 export const NAV_ITEMS: { label: string; route: AppRoute; sectionId?: string }[] = [
   { label: 'Home', route: '/', sectionId: 'hero' },
-  { label: 'Company', route: '/company', sectionId: 'philosophy' },
-  { label: 'Ventures', route: '/ventures', sectionId: 'ecosystem' },
-  { label: 'Industries', route: '/industries', sectionId: 'industries' },
-  { label: 'Venture Studio', route: '/venture-studio', sectionId: 'venture-studio' },
-  { label: 'People', route: '/people', sectionId: 'founding-team' },
-  { label: 'Partners', route: '/partners', sectionId: 'institutions' },
+  { label: 'Company', route: '/company' },
+  { label: 'Ventures', route: '/ventures' },
+  { label: 'Industries', route: '/industries' },
+  { label: 'Venture Studio', route: '/venture-studio' },
+  { label: 'People', route: '/people' },
+  { label: 'Partners', route: '/partners' },
   { label: 'Insights', route: '/insights' },
   { label: 'Careers', route: '/careers' },
   { label: 'Contact', route: '/contact' },

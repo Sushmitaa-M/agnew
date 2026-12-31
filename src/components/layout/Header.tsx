@@ -8,13 +8,13 @@ interface HeaderProps {
   onNavigate: (route: AppRoute, sectionId?: string) => void
 }
 
-const COMPACT_LINKS: { label: string; route: AppRoute; sectionId?: string }[] = [
-  { label: 'Company', route: '/company', sectionId: 'philosophy' },
-  { label: 'Ventures', route: '/ventures', sectionId: 'ecosystem' },
-  { label: 'Industries', route: '/industries', sectionId: 'industries' },
-  { label: 'Venture Studio', route: '/venture-studio', sectionId: 'venture-studio' },
-  { label: 'People', route: '/people', sectionId: 'founding-team' },
-  { label: 'Partners', route: '/partners', sectionId: 'institutions' },
+const COMPACT_LINKS: { label: string; route: AppRoute }[] = [
+  { label: 'Company', route: '/company' },
+  { label: 'Ventures', route: '/ventures' },
+  { label: 'Industries', route: '/industries' },
+  { label: 'Venture Studio', route: '/venture-studio' },
+  { label: 'People', route: '/people' },
+  { label: 'Partners', route: '/partners' },
   { label: 'Contact', route: '/contact' },
 ]
 
@@ -65,7 +65,7 @@ export function Header({ visible, activeRoute, onNavigate }: HeaderProps) {
                   type="button"
                   data-header-link
                   data-active={isActive || undefined}
-                  onClick={() => onNavigate(item.route, item.sectionId)}
+                  onClick={() => onNavigate(item.route)}
                   className={`cursor-pointer font-mono text-[11px] tracking-[0.18em] uppercase transition-colors duration-500 ${
                     isActive ? 'text-white' : 'text-[#AFAFAF] hover:text-white'
                   }`}

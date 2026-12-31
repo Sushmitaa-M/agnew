@@ -1,11 +1,9 @@
 import { useLayoutEffect, useRef, useState } from 'react'
 import { getGsap } from '@/animations/gsap'
-import { TeamProfile } from '@/components/leadership/TeamProfile'
 import {
   LEADERSHIP_ROLES,
   VENTURES,
   type AppRoute,
-  type LeadershipRoleSpec,
 } from '@/data/aintrixData'
 import { useReducedMotion } from '@/hooks/useReducedMotion'
 
@@ -66,7 +64,6 @@ export function LeadershipGlassSection({
   onNavigate: (route: AppRoute) => void
 }) {
   const [activeIndex, setActiveIndex] = useState(0)
-  const [profile, setProfile] = useState<LeadershipRoleSpec | null>(null)
   const sectionRef = useRef<HTMLElement>(null)
   const stageRef = useRef<HTMLDivElement>(null)
   const innerStageRef = useRef<HTMLDivElement>(null)
@@ -262,12 +259,9 @@ export function LeadershipGlassSection({
                     type="button"
                     className="lg-blade-btn"
                     aria-pressed={isActive}
-                    aria-haspopup="dialog"
                     aria-label={`${venture.name} — ${leader.name}, ${leader.title}`}
                     onClick={() => {
-                      if (isActive) {
-                        setProfile(role)
-                      } else {
+                      if (!isActive) {
                         jumpRef.current(i)
                       }
                     }}
@@ -333,8 +327,6 @@ export function LeadershipGlassSection({
         </div>
         </div>
       </div>
-
-      <TeamProfile profile={profile} onClose={() => setProfile(null)} />
     </section>
   )
 }
